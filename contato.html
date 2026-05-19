@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css">
+  <title>Cadastro de Aluno – Estúdio Expressão</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+</head>
+<body>
+
+  <header>
+    <div class="logo-icone">🩰</div>
+    <div>
+      <h1>Estúdio Expressão</h1>
+      <p>Escola de Dança</p>
+    </div>
+  </header>
+  <div class="faixa"></div>
+
+  <main>
+    <div class="titulo-pagina">
+      <h2>Cadastro de Aluno</h2>
+      <p>Preencha os dados abaixo para se matricular em nossas turmas.</p>
+    </div>
+
+    <div class="card">
+
+      <div id="formulario">
+
+        <div class="secao-titulo">📋 Dados Pessoais</div>
+
+        <div class="grupo">
+          <label>Nome completo <span class="obrig">*</span></label>
+          <input type="text" id="nome" placeholder="Digite seu nome completo" />
+        </div>
+
+        <div class="linha-dupla">
+          <div class="grupo">
+            <label>Data de nascimento <span class="obrig">*</span></label>
+            <input type="date" id="nascimento" />
+          </div>
+          <div class="grupo">
+            <label>Gênero</label>
+            <select id="genero">
+              <option value="">Selecione...</option>
+              <option>Feminino</option>
+              <option>Masculino</option>
+              <option>Prefiro não informar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="linha-dupla">
+          <div class="grupo">
+            <label>CPF <span class="obrig">*</span></label>
+            <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" />
+          </div>
+          <div class="grupo">
+            <label>Telefone / WhatsApp <span class="obrig">*</span></label>
+            <input type="tel" id="telefone" placeholder="(00) 00000-0000" />
+          </div>
+        </div>
+
+        <div class="grupo">
+          <label>E-mail <span class="obrig">*</span></label>
+          <input type="email" id="email" placeholder="seuemail@exemplo.com" />
+        </div>
+
+        <div class="secao-titulo">🏠 Endereço</div>
+
+        <div class="linha-dupla">
+          <div class="grupo">
+            <label>CEP</label>
+            <input type="text" id="cep" placeholder="00000-000" maxlength="9" />
+          </div>
+          <div class="grupo">
+            <label>Bairro</label>
+            <input type="text" id="bairro" placeholder="Seu bairro" />
+          </div>
+        </div>
+
+        <div class="grupo">
+          <label>Endereço (rua e número)</label>
+          <input type="text" id="endereco" placeholder="Ex: Rua das Flores, 123" />
+        </div>
+
+        <div class="secao-titulo">💃 Modalidades de Interesse</div>
+
+        <label>Escolha uma ou mais modalidades <span class="obrig">*</span></label>
+        <div class="opcoes-grade">
+          <label class="opcao-check"><input type="checkbox" value="ballet" /> <span>🩰 Ballet Clássico</span></label>
+          <label class="opcao-check"><input type="checkbox" value="jazz" /> <span>🎷 Jazz</span></label>
+          <label class="opcao-check"><input type="checkbox" value="contemporaneo" /> <span>🎭 Contemporâneo</span></label>
+          <label class="opcao-check"><input type="checkbox" value="hiphop" /> <span>🎤 Hip-Hop</span></label>
+          <label class="opcao-check"><input type="checkbox" value="forro" /> <span>🪗 Forró</span></label>
+          <label class="opcao-check"><input type="checkbox" value="zumba" /> <span>🥁 Zumba</span></label>
+        </div>
+
+        <div class="secao-titulo">⚙️ Preferências de Aula</div>
+
+        <div class="linha-dupla">
+          <div class="grupo">
+            <label>Nível de experiência <span class="obrig">*</span></label>
+            <select id="nivel">
+              <option value="">Selecione...</option>
+              <option>Iniciante (nunca dancei)</option>
+              <option>Básico (já dancei um pouco)</option>
+              <option>Intermediário</option>
+              <option>Avançado</option>
+            </select>
+          </div>
+          <div class="grupo">
+            <label>Turno preferido <span class="obrig">*</span></label>
+            <select id="turno">
+              <option value="">Selecione...</option>
+              <option>Manhã</option>
+              <option>Tarde</option>
+              <option>Noite</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grupo" style="margin-top: 8px;">
+          <label>Alguma observação? (lesões, restrições, dúvidas…)</label>
+          <textarea id="obs" placeholder="Escreva aqui se quiser..."></textarea>
+        </div>
+
+        <p class="aviso-obrig">* Campos obrigatórios</p>
+
+        <button class="btn-enviar" onclick="enviarFormulario()">Enviar Cadastro 🎉</button>
+      </div>
+
+      <div class="mensagem-sucesso" id="sucesso">
+        <div class="icone">🎊</div>
+        <h3>Cadastro enviado!</h3>
+        <p>Obrigado por se inscrever no <strong>Estúdio Expressão</strong>.<br>
+           Em breve entraremos em contato pelo telefone ou e-mail informado.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>© 2025 Estúdio Expressão – Todos os direitos reservados</footer>
+
+  <script>
+    document.getElementById('cpf').addEventListener('input', function () {
+      let v = this.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 9)      v = v.replace(/(\d{3})(\d{3})(\d{3})(\d+)/, '$1.$2.$3-$4');
+      else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d+)/, '$1.$2.$3');
+      else if (v.length > 3) v = v.replace(/(\d{3})(\d+)/, '$1.$2');
+      this.value = v;
+    });
+
+    document.getElementById('telefone').addEventListener('input', function () {
+      let v = this.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) v = v.replace(/(\d{2})(\d{5})(\d+)/, '($1) $2-$3');
+      else if (v.length > 2) v = v.replace(/(\d{2})(\d+)/, '($1) $2');
+      this.value = v;
+    });
+
+    document.getElementById('cep').addEventListener('input', function () {
+      let v = this.value.replace(/\D/g, '').slice(0, 8);
+      if (v.length > 5) v = v.replace(/(\d{5})(\d+)/, '$1-$2');
+      this.value = v;
+    });
+
+    function enviarFormulario() {
+      const nome       = document.getElementById('nome').value.trim();
+      const nascimento = document.getElementById('nascimento').value;
+      const telefone   = document.getElementById('telefone').value.trim();
+      const email      = document.getElementById('email').value.trim();
+      const nivel      = document.getElementById('nivel').value;
+      const turno      = document.getElementById('turno').value;
+      const modalidades = document.querySelectorAll('.opcoes-grade input:checked');
+
+      if (!nome || !nascimento || !telefone || !email || !nivel || !turno) {
+        alert('Por favor, preencha todos os campos obrigatórios (marcados com *).');
+        return;
+      }
+      if (modalidades.length === 0) {
+        alert('Escolha pelo menos uma modalidade de dança.');
+        return;
+      }
+
+      document.getElementById('formulario').style.display = 'none';
+      document.getElementById('sucesso').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
